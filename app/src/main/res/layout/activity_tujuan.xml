@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/peta"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <ImageButton
+                android:id="@+id/btnKembali"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_input"
+                android:contentDescription="Kembali"
+                android:src="@drawable/ic_kembali" />
+
+            <EditText
+                android:id="@+id/edtCari"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input"
+                android:hint="Cari stasiun / halte…"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/teks"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/btnCari"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_input"
+                android:contentDescription="Cari"
+                android:src="@drawable/ic_cari" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPosisiSaya"
+            style="@style/TombolGaris"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="12dp"
+            android:minHeight="44dp"
+            android:text="Pakai lokasi saya"
+            app:backgroundTint="@color/navy" />
+
+        <TextView
+            android:id="@+id/txtPetunjuk"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="12dp"
+            android:layout_marginEnd="170dp"
+            android:background="@drawable/bg_input"
+            android:padding="8dp"
+            android:text="Tekan lama di peta untuk menaruh tujuan"
+            android:textColor="@color/teks"
+            android:textSize="12sp" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.15">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tujuan" />
+
+            <EditText
+                android:id="@+id/edtNama"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input"
+                android:hint="Nama, mis. Stasiun Tanah Abang"
+                android:inputType="textCapWords"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:textColor="@color/teks"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtKoordinat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Belum ada titik tujuan di peta"
+                android:textColor="@color/redup"
+                android:textSize="12sp" />
+
+            <TextView style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Bangunkan saya…" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/grupMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                app:checkedButton="@+id/btnModeRadius"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnModeRadius"
+                    style="@style/TombolPilih"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Dekat tujuan" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnModeTitik"
+                    style="@style/TombolPilih"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Setelah lewat titik" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <LinearLayout
+                android:id="@+id/panelTitik"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_kartu"
+                android:orientation="vertical"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <TextView style="@style/Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tekan lama di peta untuk menaruh:" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/grupTarget"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    app:checkedButton="@+id/btnTargetTujuan"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTargetTujuan"
+                        style="@style/TombolPilih"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tujuan" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnTargetTitik"
+                        style="@style/TombolPilih"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Titik pemicu" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <EditText
+                    android:id="@+id/edtTitik"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Nama titik, mis. Stasiun Palmerah"
+                    android:inputType="textCapWords"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="@color/teks"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/txtTitikKoordinat"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Biasanya stasiun/halte sebelum tujuan. Siap-siap berbunyi saat titik ini dilewati."
+                    android:textColor="@color/redup"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/panelSiap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/lblSiap"
+                    style="@style/Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Siap-siap (getar): 1,0 km dari tujuan" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderSiap"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stepSize="100"
+                    android:value="1000"
+                    android:valueFrom="300"
+                    android:valueTo="5000"
+                    app:labelBehavior="gone"
+                    app:thumbColor="@color/teks"
+                    app:trackColorActive="@color/teal"
+                    app:trackColorInactive="@color/garis" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/lblTurun"
+                style="@style/Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Alarm turun sekarang: 300 m dari tujuan" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderTurun"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stepSize="50"
+                android:value="300"
+                android:valueFrom="100"
+                android:valueTo="1500"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/teks"
+                app:trackColorActive="@color/amber"
+                app:trackColorInactive="@color/garis" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kereta cepat? Pakai jarak lebih besar (400–600 m)."
+                android:textColor="@color/redup"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:id="@+id/cekFavorit"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:buttonTint="@color/amber"
+                android:checked="true"
+                android:text="Simpan sebagai favorit"
+                android:textColor="@color/teks"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHapus"
+                    style="@style/TombolGaris"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="Hapus"
+                    android:textColor="@color/merah"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMulai"
+                    style="@style/TombolAmber"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:text="Mulai perjalanan" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

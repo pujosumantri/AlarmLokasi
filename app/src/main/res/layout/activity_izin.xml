@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_amber"
+            android:contentDescription="@null"
+            android:padding="12dp"
+            android:src="@drawable/ic_pin"
+            android:tint="@color/navy" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Tidur di jalan,\nbangun tepat waktu."
+            android:textColor="@color/teks"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="24dp"
+            android:text="Alarm Lokasi butuh beberapa izin agar alarm tetap berbunyi walau HP terkunci di saku."
+            android:textColor="@color/redup"
+            android:textSize="15sp" />
+
+        <include android:id="@+id/barisLokasi" layout="@layout/baris_izin" />
+        <include android:id="@+id/barisNotif" layout="@layout/baris_izin" />
+        <include android:id="@+id/barisLayar" layout="@layout/baris_izin" />
+        <include android:id="@+id/barisBaterai" layout="@layout/baris_izin" />
+
+        <TextView
+            android:id="@+id/txtTipsMerek"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:background="@drawable/bg_kartu"
+            android:padding="14dp"
+            android:text="Pakai Xiaomi / Oppo / Vivo / Realme? Buka info aplikasi Alarm Lokasi lalu aktifkan “Mulai otomatis / Autostart” dan atur Baterai ke “Tanpa batasan”."
+            android:textColor="@color/teks"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnInfoApp"
+            style="@style/TombolGaris"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Buka info aplikasi" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLanjut"
+            style="@style/TombolAmber"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lanjut" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="GPS tidak butuh kuota internet. Internet hanya untuk peta &amp; pencarian."
+            android:textColor="@color/redup"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

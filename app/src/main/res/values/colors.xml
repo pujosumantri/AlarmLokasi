@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0E1726</color>
+    <color name="surface">#17233A</color>
+    <color name="garis">#22314D</color>
+    <color name="garis2">#33445F</color>
+    <color name="teks">#E8EEF7</color>
+    <color name="redup">#9FB0C8</color>
+    <color name="amber">#FFB020</color>
+    <color name="amberMuda">#FFC94D</color>
+    <color name="coklat">#3B2A08</color>
+    <color name="teal">#2DD4BF</color>
+    <color name="merah">#FCA5A5</color>
+    <color name="merahBg">#3A1F24</color>
+</resources>
